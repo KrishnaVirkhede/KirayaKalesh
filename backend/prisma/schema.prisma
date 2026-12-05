@@ -1,0 +1,101 @@
+// KIRAYAKALESH Database Schema (Optimized for PostgreSQL - Production)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Player {
+  id            String    @id @default(cuid())
+  username      String    @unique
+  avatar        String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  games         GamePlayer[]
+  statistics    PlayerStatistics?
+  wonGames      GameHistory[] @relation("WinnerRelation")
+}
+
+model PlayerStatistics {
+  id            String   @id @default(cuid())
+  playerId      String   @unique
+  player        Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  gamesPlayed   Int      @default(0)
+  gamesWon      Int      @default(0)
+  totalMoneyEarned  BigInt @default(0)
+  totalRentCollected BigInt @default(0)
+  totalPropertiesOwned Int @default(0)
+  longestGame   Int      @default(0) // in minutes
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model GameRoom {
+  id            String       @id @default(cuid())
+  code          String       @unique
+  hostId        String
+  status        String       @default("WAITING") // WAITING, PLAYING, FINISHED
+  settings      Json
+  gameState     Json?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  players       GamePlayer[]
+  gameHistory   GameHistory?
+}
+
+model GamePlayer {
+  id            String       @id @default(cuid())
+  playerId      String
+  player        Player       @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  roomId        String
+  room          GameRoom     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  color         String
+  position      Int          @default(0)
+  money         Int          @default(1500)
+  inJail        Boolean      @default(false)
+  jailTurns     Int          @default(0)
+  getOutOfJailCards Int      @default(0)
+  isBankrupt    Boolean      @default(false)
+  isCurrentTurn Boolean      @default(false)
+  connected     Boolean      @default(true)
+  ready         Boolean      @default(false)
+  joinedAt      DateTime     @default(now())
+  properties    PlayerProperty[]
+}
+
+model PlayerProperty {
+  id            String       @id @default(cuid())
+  gamePlayerId  String
+  gamePlayer    GamePlayer   @relation(fields: [gamePlayerId], references: [id], onDelete: Cascade)
+  propertyId    Int
+  houses        Int          @default(0)
+  hotel         Boolean      @default(false)
+  mortgaged     Boolean      @default(false)
+}
+
+model GameHistory {
+  id            String       @id @default(cuid())
+  roomId        String       @unique
+  room          GameRoom     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  winnerId      String?
+  winner        Player?      @relation("WinnerRelation", fields: [winnerId], references: [id], onDelete: SetNull)
+  duration      Int          // in seconds
+  totalTurns    Int
+  finalState    Json
+  createdAt     DateTime     @default(now())
+}
+
+model GameTransaction {
+  id            String           @id @default(cuid())
+  roomId        String
+  playerId      String
+  type          String           // PURCHASE, RENT, TAX, etc.
+  amount        Int
+  propertyId    Int?
+  description   String
+  createdAt     DateTime         @default(now())
+}

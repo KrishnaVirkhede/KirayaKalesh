@@ -1,0 +1,13 @@
+# See https://github.com/github/gitignore for more entries
+node_modules
+.next
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.db
+*.sqlite
+.DS_Store
+.vscode/
+/.claude/
+/scheduled-tasks/

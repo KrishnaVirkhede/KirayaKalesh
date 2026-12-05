@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 15 15% 8%;
+    --foreground: 45 25% 95%;
+    --card: 15 15% 10%;
+    --card-foreground: 45 25% 95%;
+    --primary: 45 85% 55%;
+    --primary-foreground: 15 15% 8%;
+    --secondary: 15 10% 18%;
+    --secondary-foreground: 45 25% 95%;
+    --muted: 15 10% 15%;
+    --muted-foreground: 45 10% 65%;
+    --accent: 45 85% 55%;
+    --accent-foreground: 15 15% 8%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 45 25% 95%;
+    --border: 15 10% 22%;
+    --ring: 45 85% 55%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-charcoal-800;
+  }
+
+  body {
+    @apply bg-midnight-950 text-cream-100 font-sans antialiased;
+    background: linear-gradient(135deg, #0d1b2e 0%, #18181b 50%, #0d1b2e 100%);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-midnight-950 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-champagne-500 text-midnight-950 hover:bg-champagne-400 active:scale-[0.98] focus:ring-champagne-500 shadow-lg shadow-champagne-500/25;
+  }
+
+  .btn-secondary {
+    @apply btn bg-charcoal-800 text-cream-100 hover:bg-charcoal-700 active:scale-[0.98] focus:ring-charcoal-600 border border-charcoal-600;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-500 active:scale-[0.98] focus:ring-red-500 shadow-lg shadow-red-500/25;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-cream-200 hover:bg-charcoal-800 active:scale-[0.98] focus:ring-charcoal-600;
+  }
+
+  .card {
+    @apply bg-charcoal-900/80 backdrop-blur-xl border border-charcoal-700 rounded-2xl shadow-2xl;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300 hover:border-champagne-500/50 hover:shadow-[0_0_30px_rgba(213,180,77,0.15)];
+  }
+
+  .input {
+    @apply w-full bg-charcoal-900 border border-charcoal-700 rounded-xl px-4 py-3 text-cream-100 placeholder-cream-500 focus:outline-none focus:ring-2 focus:ring-champagne-500 focus:border-transparent transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-cream-300 mb-2;
+  }
+
+  .avatar {
+    @apply w-12 h-12 rounded-full bg-gradient-to-br from-champagne-500 to-champagne-700 flex items-center justify-center text-2xl font-bold text-midnight-950 shadow-lg;
+  }
+
+  .avatar-sm {
+    @apply w-8 h-8 rounded-full bg-gradient-to-br from-champagne-500 to-champagne-700 flex items-center justify-center text-lg font-bold text-midnight-950 shadow-md;
+  }
+
+  .avatar-lg {
+    @apply w-20 h-20 rounded-full bg-gradient-to-br from-champagne-500 to-champagne-700 flex items-center justify-center text-4xl font-bold text-midnight-950 shadow-xl;
+  }
+
+  .property-color-bar {
+    @apply h-2 w-full rounded-t-xl;
+  }
+
+  .dice {
+    @apply w-16 h-16 rounded-xl bg-white flex items-center justify-center text-2xl font-bold text-midnight-900 shadow-lg border-2 border-charcoal-300;
+  }
+
+  .player-panel {
+    @apply card p-4 flex flex-col gap-3;
+  }
+
+  .money-display {
+    @apply text-2xl font-bold text-champagne-500 font-mono;
+  }
+
+  .game-log-entry {
+    @apply py-2 px-3 rounded-lg text-sm border-l-4 transition-colors;
+  }
+
+  .log-info { @apply border-champagne-500 bg-champagne-500/10; }
+  .log-money { @apply border-green-500 bg-green-500/10; }
+  .log-property { @apply border-blue-500 bg-blue-500/10; }
+  .log-auction { @apply border-orange-500 bg-orange-500/10; }
+  .log-trade { @apply border-purple-500 bg-purple-500/10; }
+  .log-jail { @apply border-red-500 bg-red-500/10; }
+  .log-card { @apply border-pink-500 bg-pink-500/10; }
+  .log-dice { @apply border-indigo-500 bg-indigo-500/10; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-champagne-400 to-champagne-600 bg-clip-text text-transparent;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-charcoal-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-charcoal-600 rounded-full hover:bg-charcoal-500;
+}
+
+::-webkit-scrollbar-corner {
+  @apply bg-charcoal-900;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  @apply outline-none ring-2 ring-champagne-500 ring-offset-2 ring-offset-midnight-950;
+}
+
+/* Selection */
+::selection {
+  @apply bg-champagne-500/30 text-cream-100;
+}
