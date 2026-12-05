@@ -1,5 +1,6 @@
 // KIRAYAKALESH Backend Entry Point
 
+import 'module-alias/register';
 import express from 'express';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
