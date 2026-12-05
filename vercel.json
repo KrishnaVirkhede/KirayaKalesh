@@ -1,0 +1,6 @@
+{
+  "framework": "next.js",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next/standalone",
+  "installCommand": "npm install"
+}
